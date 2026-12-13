@@ -46,9 +46,9 @@ Contract IDs are read by the app and scripts from [`caatinga.artifacts.json`](ca
 | Contract | ID |
 |---|---|
 | verifier | `CDYIPQ6MLC4UGB4OISDHSI4RGYLZCEHNA4QVD54EBO7YOPUTA3SRGSWX` |
-| invoices | `CBSXWO4TXHLENQYVKBT242ZKMPUEMCZYCCFWT4LCACC3XJHLQQJRAAR3` |
+| invoices | `CCY5J5EZ3INOAMWDMCOC6KUPDU2CTJJGIMAFTUBT3S7Z6M4LHH35PQTX` |
 | covenant_verifier | `CCI2WODKYCNXURI33JWGPATKL3IIKCONL2MGHOAJUD3N72UCKNU5DJJP` |
-| credit | `CC5TNQZDSMHEBRHTUSPCUFDXWFAGP3PYG2GVELGLYWECPMUE2G653IIC` |
+| credit | `CBAM53BQXO6OZBCZOCATBIQ2SIPV2GFUEJCFCRQBGFLCMNKTJYS7SL5W` |
 
 Full flow recorded on a previous `invoices` deployment (same code), milestone 3 of Altavista 93:
 
@@ -63,9 +63,17 @@ Full flow recorded on a previous `invoices` deployment (same code), milestone 3 
 | Honest resubmission | [`acafa44c…`](https://stellar.expert/explorer/testnet/tx/acafa44c58605a687b9df607fdb8199fbf4f9ed97d0c50b3c7d2fd5d5235d357) |
 | Supervisor approves: 40.106,0975609 USDC to contractor, 2.943,90 back to developer | [`540236b0…`](https://stellar.expert/explorer/testnet/tx/540236b0505a7dbe0177fff081426d31349bef1bca690c428cfd992abb6a4715) |
 
-Construction credit 1 on the current deployment: bank funded 8.195,12 USDC (senior), pool
+Recorded in the demo video, current deployment, from the browser app:
+
+| Step | Transaction |
+|---|---|
+| Contractor submits Acta 3 with a FairPrice proof generated in the browser | [`bac84be0…`](https://stellar.expert/explorer/testnet/tx/bac84be02eaf33e6edf56c901f789443c5d25ad96240eba9672b85ac8c202f08) |
+| Supervisor approves: escrow pays the contractor, refunds the developer | [`a55482df…`](https://stellar.expert/explorer/testnet/tx/a55482dfa39e19272bc986a8578f0a2b9a572651de60daac9e811f2ad5180443) |
+| Credit disburses Acta 3, 70 % bank / 30 % pool | [`80d3c043…`](https://stellar.expert/explorer/testnet/tx/80d3c0439e15037e23345b9b48daab425dd1e313d1d57e9547894ab961d4596b) |
+
+Construction credit 1 before that run: bank funded 8.195,12 USDC (senior), pool
 3.512,20 USDC (junior), presales commitment registered, covenant proven on chain; disbursement of
-Acta 3 is blocked with `Error(Contract, #9)` until the acta is approved and paid. The demo runs the
+Acta 3 stays blocked with `Error(Contract, #9)` until the acta is approved and paid. The demo runs the
 credit at 1:1.000 of its real size (48.000 M COP) so testnet USDC is enough (`scale_div`).
 
 Earlier FairPrice v1 evidence (invoices without escrow): inflated [`55b880e1…`](https://stellar.expert/explorer/testnet/tx/55b880e14373282591a416d96bea5fdc5e2445495996122d7b06a5ac5cb1f8f7), tampered [`7c590a23…`](https://stellar.expert/explorer/testnet/tx/7c590a23d1fe832f674648dbaba9f8708d4625cb70589b6ec673de407be15133), honest [`60fb8755…`](https://stellar.expert/explorer/testnet/tx/60fb8755931c378bc6aa473b236ca8d616ab10507557acf44cbe59ebb4157730).

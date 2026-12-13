@@ -1,0 +1,13 @@
+$ npx ctg read credit.credit --network testnet -- --credit_id 1
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T20:26:24-04:00
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+✔ Read complete
+
+ℹ Contract: credit
+ℹ Method: credit
+
+ℹ {"closed":false,"covenant_ledger":6219586,"covenant_ok":true,"disbursed":"0","junior":{"commitment":"35121951220","funded":"35121951220","interest_due":"0","outstanding":"0","paid_interest":"0","repaid_principal":"0"},"last_accrual":1797121582,"presales_root":"6218786950181942340305989820542899424976767258215161548870094032978781988511","senior":{"commitment":"81951219511","funded":"81951219511","interest_due":"0","outstanding":"0","paid_interest":"0","repaid_principal":"0"},"terms":{"bank":"GCUHK2NV4FOKYZUPWTMXE4TZJHETNASUMDARBEDDIJX3AICFAGBWEHQ6","coverage_bps":6000,"developer":"GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ","fiduciary":"GCZP47KNDRHNUDMDVCWJTYAWYQAGUOZCJXPUY4P5IWC7D2QXD45WXSQM","junior_rate_bps":1800,"loan_cop":48000000000,"pool":"GALQLJ3IURDIRCTORFVF7YISLK4UKELM5ULWZDDGOFY2ETQ2DHUXFHRR","rate":410000,"scale_div":1000,"senior_bps":7000,"senior_rate_bps":1200}}
+# exit: 0
+# duration: 2s
