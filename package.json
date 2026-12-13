@@ -8,7 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "npm run test:circuit && npm run test:contracts",
-    "test:contracts": "cargo test --manifest-path contracts/verifier/Cargo.toml && cargo test --manifest-path contracts/invoices/Cargo.toml",
+    "test:contracts": "cargo test --manifest-path contracts/verifier/Cargo.toml && cargo test --manifest-path contracts/invoices/Cargo.toml && cargo build --manifest-path contracts/invoices/Cargo.toml --release --target wasm32v1-none && cargo test --manifest-path contracts/covenant_verifier/Cargo.toml && cargo test --manifest-path contracts/credit/Cargo.toml",
     "test:circuit": "node scripts/test-circuit.mjs",
     "zk:build": "ctg zk build fair_price --embed-vk",
     "zk:prove": "ctg zk prove fair_price && node scripts/gen-fixtures.mjs",

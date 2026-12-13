@@ -21,10 +21,13 @@ jobs:
           workspaces: |
             contracts/verifier
             contracts/invoices
+            contracts/covenant_verifier
+            contracts/credit
       - run: npm ci
       # Circuit: cheating invoices cannot produce a witness, so no proof exists for them.
       - run: npm run test:circuit
       # Contracts: the committed proof is accepted; inflated, tampered, replayed and
-      # cross-milestone proofs are rejected with InvalidProof / AlreadyInvoiced.
+      # cross-milestone proofs are rejected with InvalidProof / AlreadyInvoiced. Credit: disbursement
+      # only per paid acta and valid presales covenant, senior-first waterfall.
       - run: npm run test:contracts
       - run: npx ctg status --network testnet --strict
