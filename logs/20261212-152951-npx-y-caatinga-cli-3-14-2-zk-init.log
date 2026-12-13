@@ -1,0 +1,6 @@
+$ npx -y @caatinga/cli@3.14.2 zk init .
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:29:51-04:00
+✔ Created ZK project at /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# exit: 0
+# duration: 2s

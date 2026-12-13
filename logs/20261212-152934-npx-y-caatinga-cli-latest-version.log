@@ -1,0 +1,6 @@
+$ npx -y @caatinga/cli@latest --version
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:29:34-04:00
+3.14.2
+# exit: 0
+# duration: 6s

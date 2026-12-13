@@ -1,0 +1,12 @@
+$ npx ctg invoke invoices.create_milestone --network testnet --source octoul-client -y -- --milestone_id 3 --markup_bps 500 --rate 410000 --ref_price [680000,5200,38000,42000] --budget_qty [125,10000,310,460] --terms_hash 1721595a1177b6f62427ad7ccdf1555f0381a3f0bc68f2ba447a2dbc00510ab5
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T18:27:33-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: invoices
+ℹ Method: create_milestone
+
+ℹ "430500000000"
+# exit: 0
+# duration: 11s

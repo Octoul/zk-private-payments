@@ -1,0 +1,11 @@
+$ npx ctg zk invoke covenant_presales --embed-vk --network testnet --source octoul-zk-admin
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T18:58:40-04:00
+ℹ Network: testnet (flag)
+✔ Proof verified for circuit "covenant_presales"
+
+ℹ Verifier: covenant_verifier
+ℹ Contract ID: CCI2WODKYCNXURI33JWGPATKL3IIKCONL2MGHOAJUD3N72UCKNU5DJJP
+ℹ Public signals: 6218786950181942340305989820542899424976767258215161548870094032978781988511, 48000000000, 6000, 1
+# exit: 0
+# duration: 3s

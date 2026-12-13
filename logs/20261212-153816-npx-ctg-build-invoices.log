@@ -1,0 +1,10 @@
+$ npx ctg build invoices
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:38:16-04:00
+✔ Contract built: invoices
+ℹ   WASM: ./contracts/invoices/target/wasm32v1-none/release/invoices.wasm
+⚠ 
+⚠ Next: npx ctg deploy invoices --network testnet --source <identity>
+⚠ The frontend needs contractId in caatinga.artifacts.json; build alone is not enough.
+# exit: 0
+# duration: 26s

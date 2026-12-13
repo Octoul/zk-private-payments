@@ -1,0 +1,53 @@
+$ cargo test --manifest-path contracts/invoices/Cargo.toml
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:43:21-04:00
+   Compiling invoices v0.1.0 (/Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/contracts/invoices)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.76s
+     Running unittests src/lib.rs (contracts/invoices/target/debug/build/invoices/b9a88ef522cfefc1/out/invoices-b9a88ef522cfefc1)
+
+running 18 tests
+test test::fixtures_match_the_demo_milestone ... ok
+test test::milestone_needs_parties ... ok
+test test::invalid_terms_are_rejected ... ok
+test test::certification_cannot_exceed_budget ... ok
+test test::invoice_requires_certification ... ok
+test test::milestone_cannot_be_recreated ... ok
+test test::rounding_helpers ... FAILED
+test test::create_milestone_moves_the_ceiling_into_escrow ... ok
+test test::other_stages_are_sealed_by_parties_only ... ok
+test test::inflated_total_is_rejected ... ok
+test test::unknown_milestone_is_rejected ... ok
+test test::every_step_is_sealed_with_role_and_hash ... FAILED
+test test::full_flow_pays_contractor_and_refunds_client ... ok
+test test::proof_fails_if_certified_quantities_differ ... ok
+test test::proof_does_not_transfer_to_another_milestone ... ok
+test test::tampered_proof_is_rejected ... ok
+test test::replay_after_payment_is_rejected ... ok
+test test::rejected_invoice_can_be_resubmitted ... ok
+
+failures:
+
+---- test::rounding_helpers stdout ----
+
+thread 'test::rounding_helpers' (644964) panicked at src/test.rs:108:5:
+assertion `left == right` failed
+  left: 3333334
+ right: 333334
+
+---- test::every_step_is_sealed_with_role_and_hash stdout ----
+
+thread 'test::every_step_is_sealed_with_role_and_hash' (644950) panicked at src/test.rs:153:5:
+assertion failed: !s.env.events().all().events().is_empty()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Writing test snapshot file for test "test::every_step_is_sealed_with_role_and_hash" to "test_snapshots/test/every_step_is_sealed_with_role_and_hash.1.json".
+
+
+failures:
+    test::every_step_is_sealed_with_role_and_hash
+    test::rounding_helpers
+
+test result: FAILED. 16 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+error: test failed, to rerun pass `--lib`
+# exit: 101
+# duration: 4s

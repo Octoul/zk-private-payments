@@ -1,0 +1,15 @@
+$ npx ctg zk invoke fair_price --network testnet --source octoul-zk-admin -y
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:35:17-04:00
+ℹ Network: testnet (flag)
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Verifier returned false.
+
+  Code: CAATINGA_ZK_VERIFICATION_FAILED
+──────────────────────────────────────────────────
+
+# exit: 1
+# duration: 3s

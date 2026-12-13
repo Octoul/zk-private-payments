@@ -1,0 +1,12 @@
+$ npx ctg invoke credit.fund --network testnet --source octoul-pool -y -- --credit_id 1 --from GALQLJ3IURDIRCTORFVF7YISLK4UKELM5ULWZDDGOFY2ETQ2DHUXFHRR --amount 35121951220
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:23:33-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: credit
+ℹ Method: fund
+
+ℹ null
+# exit: 0
+# duration: 11s

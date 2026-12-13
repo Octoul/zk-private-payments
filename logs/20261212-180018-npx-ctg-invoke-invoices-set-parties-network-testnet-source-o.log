@@ -1,0 +1,17 @@
+$ npx ctg invoke invoices.set_parties --network testnet --source octoul-zk-admin -y -- --client GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ --supervisor GDI6YM46F457KX64N4DLYKPKHVXKJCF73ETDZK7PRYRWWXBRRCPR4EMA --contractor GCJVNNBRKVHFAV336JSMDCZW4QLU5AOCKAVYGGV7BHB7EN4A53TEEG3N
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T18:00:18-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: invoices
+ℹ Method: set_parties
+
+ℹ ℹ️  Simulating transaction…
+ℹ️  Signing transaction: cbecfd2506b49f2952d275704e539b2ae4f80d336dce9c7954a00349628fd542
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/cbecfd2506b49f2952d275704e539b2ae4f80d336dce9c7954a00349628fd542
+
+# exit: 0
+# duration: 10s

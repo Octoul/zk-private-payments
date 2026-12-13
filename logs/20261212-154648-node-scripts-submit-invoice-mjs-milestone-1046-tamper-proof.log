@@ -1,0 +1,12 @@
+$ node scripts/submit-invoice.mjs --milestone 1046 --tamper-proof
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:46:48-04:00
+invoices CDHMVRRLQVF7ELRVZFZSQMZQ5ANQDSBG3TV2LYSDOQFIYG6DZRK2XJRE (from caatinga.artifacts.json)
+milestone 1046, total 164435000, proof TAMPERED
+simulation: HostError: Error(Contract, #3)
+tx d90d4fe847705fdfcf2f1ccdfce948f7356b0e4ed5a03871baa75ff8b91ce54d
+https://stellar.expert/explorer/testnet/tx/d90d4fe847705fdfcf2f1ccdfce948f7356b0e4ed5a03871baa75ff8b91ce54d
+status: FAILED
+operation result: invokeHostFunctionTrapped
+# exit: 1
+# duration: 4s

@@ -1,0 +1,11 @@
+$ node scripts/submit-invoice.mjs --milestone 1046
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:46:52-04:00
+invoices CDHMVRRLQVF7ELRVZFZSQMZQ5ANQDSBG3TV2LYSDOQFIYG6DZRK2XJRE (from caatinga.artifacts.json)
+milestone 1046, total 164435000, proof as generated
+tx a3cfe8b3eb1014d46d7de7746c6367da2eacadb93c40aa94d59883c8aadc07db
+https://stellar.expert/explorer/testnet/tx/a3cfe8b3eb1014d46d7de7746c6367da2eacadb93c40aa94d59883c8aadc07db
+status: SUCCESS
+invoice accepted
+# exit: 0
+# duration: 5s

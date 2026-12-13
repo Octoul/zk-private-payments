@@ -1,0 +1,19 @@
+$ npx ctg deploy verifier --network testnet --source octoul-zk-admin -y
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:34:50-04:00
+ℹ Network: testnet (flag)
+✔ Deploy complete
+
+ℹ [deployed] verifier
+ℹ   Contract ID: CDYIPQ6MLC4UGB4OISDHSI4RGYLZCEHNA4QVD54EBO7YOPUTA3SRGSWX
+ℹ Artifacts updated: caatinga.artifacts.json
+Warning: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+
+✔ Bindings generated
+ℹ   verifier → ./src/bindings/verifier
+
+ℹ Next:
+ℹ   npm run dev
+# exit: 0
+# duration: 16s

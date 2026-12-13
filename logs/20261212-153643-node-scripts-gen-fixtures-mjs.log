@@ -1,0 +1,6 @@
+$ node scripts/gen-fixtures.mjs
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:36:43-04:00
+fixtures written { a: 96, b: 192, c: 96, signals: 11 }
+# exit: 0
+# duration: 1s

@@ -1,0 +1,12 @@
+$ npm run -s approve
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:47:28-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: invoices
+ℹ Method: approve
+
+ℹ "401060975609"
+# exit: 0
+# duration: 12s

@@ -1,0 +1,8 @@
+$ npx ctg zk prove covenant_presales
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T18:57:37-04:00
+ℹ Using cached snarkjs v0.7.5
+✔ Generated proof for circuit "covenant_presales"
+ℹ Proof written to: .artifacts/zk/covenant_presales/proof.json
+# exit: 0
+# duration: 2s

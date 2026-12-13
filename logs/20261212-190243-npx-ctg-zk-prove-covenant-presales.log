@@ -1,0 +1,32 @@
+$ npx ctg zk prove covenant_presales
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:02:43-04:00
+ℹ Using cached snarkjs v0.7.5
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Command failed: /Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/.bin/snarkjs groth16 fullprove /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/circuits/covenant_presales/input.json /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/covenant_presales/main_js/main.wasm /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/covenant_presales/circuit_final.zkey /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/covenant_presales/proof.json /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/covenant_presales/public.json
+
+  Code: CAATINGA_COMMAND_FAILED
+
+  Hint: ERROR:  4 Error in template RangeCheck_154 line: 30
+Error in template AtMost_155 line: 38
+Error in template PresalesCovenant_156 line: 82
+
+[31;22m[ERROR] [39;1msnarkJS[0m: Error: Error: Assert Failed. Error in template RangeCheck_154 line: 30
+Error in template AtMost_155 line: 38
+Error in template PresalesCovenant_156 line: 82
+
+    at /Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/circom_runtime/build/main.cjs:529:27
+    at Array.forEach (<anonymous>)
+    at WitnessCalculatorCircom2._doCalculateWitness (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/circom_runtime/build/main.cjs:500:14)
+    at WitnessCalculatorCircom2.calculateWTNSBin (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/circom_runtime/build/main.cjs:559:20)
+    at wtnsCalculate$1 (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/snarkjs/build/cli.cjs:6089:28)
+    at async groth16FullProve$1 (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/snarkjs/build/cli.cjs:6122:5)
+    at async Object.groth16FullProve [as action] (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/snarkjs/build/cli.cjs:12998:36)
+    at async clProcessor (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/snarkjs/build/cli.cjs:481:27)
+──────────────────────────────────────────────────
+
+# exit: 1
+# duration: 1s

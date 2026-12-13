@@ -1,0 +1,12 @@
+$ npx ctg invoke credit.create_credit --network testnet --source octoul-bank -y -- --credit_id 1 --terms {"developer":"GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ","bank":"GCUHK2NV4FOKYZUPWTMXE4TZJHETNASUMDARBEDDIJX3AICFAGBWEHQ6","pool":"GALQLJ3IURDIRCTORFVF7YISLK4UKELM5ULWZDDGOFY2ETQ2DHUXFHRR","fiduciary":"GCZP47KNDRHNUDMDVCWJTYAWYQAGUOZCJXPUY4P5IWC7D2QXD45WXSQM","loan_cop":48000000000,"rate":410000,"senior_bps":7000,"senior_rate_bps":1200,"junior_rate_bps":1800,"coverage_bps":6000,"scale_div":1000}
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:23:14-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: credit
+ℹ Method: create_credit
+
+ℹ "117073170731"
+# exit: 0
+# duration: 11s

@@ -1,0 +1,21 @@
+$ npx ctg invoke credit.create_credit --network testnet --source octoul-bank -y -- --credit_id 1 --terms {"developer":"GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ","bank":"GCUHK2NV4FOKYZUPWTMXE4TZJHETNASUMDARBEDDIJX3AICFAGBWEHQ6","pool":"GALQLJ3IURDIRCTORFVF7YISLK4UKELM5ULWZDDGOFY2ETQ2DHUXFHRR","fiduciary":"GCZP47KNDRHNUDMDVCWJTYAWYQAGUOZCJXPUY4P5IWC7D2QXD45WXSQM","loan_cop":"48000000000","rate":"410000","senior_bps":7000,"senior_rate_bps":1200,"junior_rate_bps":1800,"coverage_bps":6000,"scale_div":1000}
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:23:00-04:00
+ℹ Network: testnet (flag)
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Command failed: stellar contract invoke --id CC5TNQZDSMHEBRHTUSPCUFDXWFAGP3PYG2GVELGLYWECPMUE2G653IIC --source-account octoul-bank --network testnet -- create_credit --credit_id 1 --terms {"developer":"GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ","bank":"GCUHK2NV4FOKYZUPWTMXE4TZJHETNASUMDARBEDDIJX3AICFAGBWEHQ6","pool":"GALQLJ3IURDIRCTORFVF7YISLK4UKELM5ULWZDDGOFY2ETQ2DHUXFHRR","fiduciary":"GCZP47KNDRHNUDMDVCWJTYAWYQAGUOZCJXPUY4P5IWC7D2QXD45WXSQM","loan_cop":"48000000000","rate":"410000","senior_bps":7000,"senior_rate_bps":1200,"junior_rate_bps":1800,"coverage_bps":6000,"scale_div":1000}
+
+  Code: CAATINGA_INVOKE_FAILED
+
+  Hint: ❌ error: Failed to parse argument 'terms': unknown variant `48000000000`, expected one of `bool`, `void`, `error`, `u32`, `i32`, `u64`, `i64`, `timepoint`, `duration`, `u128`, `i128`, `u256`, `i256`, `bytes`, `string`, `symbol`, `vec`, `map`, `address`, `contract_instance`, `ledger_key_contract_instance`, `ledger_key_nonce`
+
+Context: Expected type user-defined type 'Terms', but received: '{"developer":"GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ","bank":"GCUHK2NV4FOKYZUPWTMXE4TZJHETNASUMDARBEDDIJX3AICFAGBWEHQ6","pool":"GALQLJ3IURDIRCTORFVF7YISLK4UKELM5ULWZDDGOFY2ETQ2DHUXFHRR","fiduciary":"GCZP47KNDRHNUDMDVCWJTYAWYQAGUOZCJXPUY4P5IWC7D2QXD45WXSQM","loan_cop":"48000000000","rate":"410000","senior_bps":7000,"senior_rate_bps":1200,"junior_rate_bps":1800,"coverage_bps":6000,"scale_div":1000}'
+
+Suggestion: Check the contract specification for the correct argument format and type
+──────────────────────────────────────────────────
+
+# exit: 1
+# duration: 2s

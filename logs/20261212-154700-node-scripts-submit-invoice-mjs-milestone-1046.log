@@ -1,0 +1,17 @@
+$ node scripts/submit-invoice.mjs --milestone 1046
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:47:00-04:00
+invoices CDHMVRRLQVF7ELRVZFZSQMZQ5ANQDSBG3TV2LYSDOQFIYG6DZRK2XJRE (from caatinga.artifacts.json)
+milestone 1046, total 164435000, proof as generated
+file:///Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/node_modules/@stellar/stellar-sdk/lib/esm/rpc/server.js:1155
+      throw new Error(simResponse.error);
+            ^
+
+Error: HostError: Error(Contract, #2)
+    at RpcServer.prepareTransaction (file:///Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/node_modules/@stellar/stellar-sdk/lib/esm/rpc/server.js:1155:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/scripts/submit-invoice.mjs:109:8
+
+Node.js v26.0.0
+# exit: 1
+# duration: 1s

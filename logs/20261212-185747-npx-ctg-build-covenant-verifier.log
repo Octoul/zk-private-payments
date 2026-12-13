@@ -1,0 +1,10 @@
+$ npx ctg build covenant_verifier
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T18:57:47-04:00
+✔ Contract built: covenant_verifier
+ℹ   WASM: ./contracts/covenant_verifier/target/wasm32v1-none/release/covenant_verifier.wasm
+⚠ 
+⚠ Next: npx ctg deploy covenant_verifier --network testnet --source <identity>
+⚠ The frontend needs contractId in caatinga.artifacts.json; build alone is not enough.
+# exit: 0
+# duration: 31s

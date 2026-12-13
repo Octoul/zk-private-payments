@@ -1,0 +1,12 @@
+$ npx ctg invoke credit.set_presales_root --network testnet --source octoul-fiduciary -y -- --credit_id 1 --root 6218786950181942340305989820542899424976767258215161548870094032978781988511
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:23:44-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: credit
+ℹ Method: set_presales_root
+
+ℹ null
+# exit: 0
+# duration: 10s

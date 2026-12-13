@@ -1,0 +1,13 @@
+$ npx ctg read invoices.verifier --network testnet
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:38:58-04:00
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+✔ Read complete
+
+ℹ Contract: invoices
+ℹ Method: verifier
+
+ℹ "CDYIPQ6MLC4UGB4OISDHSI4RGYLZCEHNA4QVD54EBO7YOPUTA3SRGSWX"
+# exit: 0
+# duration: 2s

@@ -1,0 +1,7 @@
+$ npx ctg build verifier
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:35:59-04:00
+✔ Contract built: verifier
+ℹ   WASM: ./contracts/verifier/target/wasm32v1-none/release/verifier.wasm
+# exit: 0
+# duration: 1s

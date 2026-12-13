@@ -1,0 +1,32 @@
+$ npx ctg zk prove fair_price
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:41:23-04:00
+ℹ Using cached snarkjs v0.7.5
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Command failed: /Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/.bin/snarkjs groth16 fullprove /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/circuits/fair_price/input.json /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/fair_price/main_js/main.wasm /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/fair_price/circuit_final.zkey /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/fair_price/proof.json /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/fair_price/public.json
+
+  Code: CAATINGA_COMMAND_FAILED
+
+  Hint: ERROR:  4 Error in template RangeCheck_5 line: 29
+Error in template AtMost_6 line: 38
+Error in template FairInvoice_7 line: 94
+
+[31;22m[ERROR] [39;1msnarkJS[0m: Error: Error: Assert Failed. Error in template RangeCheck_5 line: 29
+Error in template AtMost_6 line: 38
+Error in template FairInvoice_7 line: 94
+
+    at /Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/circom_runtime/build/main.cjs:529:27
+    at Array.forEach (<anonymous>)
+    at WitnessCalculatorCircom2._doCalculateWitness (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/circom_runtime/build/main.cjs:500:14)
+    at WitnessCalculatorCircom2.calculateWTNSBin (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/circom_runtime/build/main.cjs:559:20)
+    at wtnsCalculate$1 (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/snarkjs/build/cli.cjs:6089:28)
+    at async groth16FullProve$1 (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/snarkjs/build/cli.cjs:6122:5)
+    at async Object.groth16FullProve [as action] (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/snarkjs/build/cli.cjs:12998:36)
+    at async clProcessor (/Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/snarkjs/build/cli.cjs:481:27)
+──────────────────────────────────────────────────
+
+# exit: 1
+# duration: 1s

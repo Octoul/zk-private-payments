@@ -1,0 +1,7 @@
+$ stellar keys generate octoul-contractor --network testnet --fund
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:39:00-04:00
+✅ Key saved with alias octoul-contractor in "/Users/emanuelbenavides/.config/stellar/identity/octoul-contractor.toml"
+✅ Account octoul-contractor funded on "Test SDF Network ; September 2015"
+# exit: 0
+# duration: 9s

@@ -1,0 +1,12 @@
+$ npx ctg invoke invoices.certify --network testnet --source octoul-supervisor -y -- --milestone_id 3 --cert_qty [120,9800,300,450] --doc_hash 607731de5c8054269430acf14a208c0d0c1c23f0af7e0a2ae426d465395ccb4a
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T18:00:43-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: invoices
+ℹ Method: certify
+
+ℹ null
+# exit: 0
+# duration: 10s

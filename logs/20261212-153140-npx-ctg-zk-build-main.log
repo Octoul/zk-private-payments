@@ -1,0 +1,18 @@
+$ npx ctg zk build main
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:31:40-04:00
+ℹ Network: testnet (config)
+ℹ Building circuit "main" with curve bls12381...
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  No circom release is pinned for darwin-arm64 and `circom` could not be run
+
+  Code: CAATINGA_ZK_UNSUPPORTED_PLATFORM
+
+  Hint: Install circom 2.1.9 or newer 2.x (cargo install --locked --git https://github.com/iden3/circom) so that `circom --version` works on PATH, or set CAATINGA_CIRCOM to the circom binary.
+──────────────────────────────────────────────────
+
+# exit: 1
+# duration: 1s

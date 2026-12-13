@@ -1,0 +1,7 @@
+$ stellar keys generate octoul-zk-admin --network testnet --fund
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:34:15-04:00
+✅ Key saved with alias octoul-zk-admin in "/Users/emanuelbenavides/.config/stellar/identity/octoul-zk-admin.toml"
+✅ Account octoul-zk-admin funded on "Test SDF Network ; September 2015"
+# exit: 0
+# duration: 9s

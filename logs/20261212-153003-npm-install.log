@@ -1,0 +1,15 @@
+$ npm install
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:30:03-04:00
+npm warn deprecated axios-retry@4.5.0: axios-retry is no longer maintained. See https://github.com/softonic/axios-retry for alternatives.
+npm warn deprecated @ledgerhq/hw-transport-webusb@6.29.12: This package is no longer maintained. Use @ledgerhq/device-transport-kit-web-hid instead.
+npm warn deprecated @ledgerhq/errors@6.37.0: This package is no longer maintained and will not receive updates. Published versions remain available.
+
+added 451 packages, and audited 454 packages in 1m
+
+76 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+# exit: 0
+# duration: 88s

@@ -1,0 +1,18 @@
+$ npx ctg zk build fair_price
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:33:08-04:00
+ℹ Network: testnet (config)
+ℹ Building circuit "fair_price" with curve bls12381...
+ℹ No pinned circom release for darwin-arm64; using circom 2.2.2 from circom (not checksum-verified by Caatinga)
+ℹ Compiling /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/circuits/fair_price/main.circom...
+ℹ Installing snarkjs v0.7.5 into /Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked (first run only)...
+ℹ snarkjs installed → /Users/emanuelbenavides/.caatinga/zk-tools/snarkjs-0.7.5-locked/node_modules/.bin/snarkjs
+ℹ Generating dev powers-of-tau (bls12-381, size 12)...
+ℹ Using cached snarkjs v0.7.5
+ℹ powers-of-tau ready → /Users/emanuelbenavides/.caatinga/zk-tools/ptau/bls12-381/pot12_final.ptau
+ℹ Running Groth16 trusted setup...
+✔ Built circuit "fair_price"
+⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+⚠ New proving and verification keys were generated: re-run `ctg zk prove fair_price` before invoking.
+# exit: 0
+# duration: 56s

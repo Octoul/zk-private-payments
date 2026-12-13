@@ -1,0 +1,11 @@
+$ npx ctg estimate verify fair_price --network testnet
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:34:08-04:00
+ℹ Network: testnet (flag)
+ℹ Estimates for verifying circuit "fair_price" with 11 public signal(s):
+ℹ   CPU:     79,660,000 / 400,000,000 insn (19.9%)
+ℹ   Memory:  294 KB / 40960 KB (0.7%)
+ℹ Verifier contract: verifier
+⚠ Estimates are fitted to testnet simulations of the Caatinga verifier and depend only on the public-signal count. Simulate the real call with `stellar contract invoke --send=no` (or scripts/zk-verify-benchmark.mjs) for exact numbers.
+# exit: 0
+# duration: 2s

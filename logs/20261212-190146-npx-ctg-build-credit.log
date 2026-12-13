@@ -1,0 +1,10 @@
+$ npx ctg build credit
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:01:46-04:00
+✔ Contract built: credit
+ℹ   WASM: ./contracts/credit/target/wasm32v1-none/release/credit.wasm
+⚠ 
+⚠ Next: npx ctg deploy credit --network testnet --source <identity>
+⚠ The frontend needs contractId in caatinga.artifacts.json; build alone is not enough.
+# exit: 0
+# duration: 26s

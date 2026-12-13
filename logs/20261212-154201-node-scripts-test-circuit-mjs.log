@@ -1,0 +1,23 @@
+$ node scripts/test-circuit.mjs
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:42:01-04:00
+file:///Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/fair_price/main_js/witness_calculator.js:1
+module.exports = async function builder(code, options) {
+^
+
+ReferenceError: module is not defined in ES module scope
+This file is being treated as an ES module because it has a '.js' file extension and '/Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+    at file:///Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/.artifacts/zk/fair_price/main_js/witness_calculator.js:1:1
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:541:37)
+    at ModuleLoader.importSyncForRequire (node:internal/modules/esm/loader:369:47)
+    at loadESMFromCJS (node:internal/modules/cjs/loader:1648:24)
+    at Module._compile (node:internal/modules/cjs/loader:1811:5)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1969:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1575:12)
+
+Node.js v26.0.0
+# exit: 1
+# duration: 0s

@@ -1,0 +1,11 @@
+$ npx ctg zk invoke fair_price --embed-vk --network testnet --source octoul-zk-admin -y
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:36:16-04:00
+ℹ Network: testnet (flag)
+✔ Proof verified for circuit "fair_price"
+
+ℹ Verifier: verifier
+ℹ Contract ID: CDYIPQ6MLC4UGB4OISDHSI4RGYLZCEHNA4QVD54EBO7YOPUTA3SRGSWX
+ℹ Public signals: 164435000, 500, 3, 680000, 5200, 38000, 42000, 120, 9800, 300, 450
+# exit: 0
+# duration: 3s

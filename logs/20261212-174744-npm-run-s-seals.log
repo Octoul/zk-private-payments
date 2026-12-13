@@ -1,0 +1,18 @@
+$ npm run -s seals
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:47:44-04:00
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Method arg "stage" looks like a CLI identity alias but could not be resolved to an Address.
+
+  Code: CAATINGA_ADDRESS_ALIAS_UNRESOLVED
+
+  Hint: expected Address (G...), got identity alias "Progress". If the value is a plain String arg, escape it with a leading backslash ("\Progress") or pass --no-resolve-aliases. Otherwise use ${source.address} or pass the resolved G... address.
+──────────────────────────────────────────────────
+
+# exit: 1
+# duration: 1s

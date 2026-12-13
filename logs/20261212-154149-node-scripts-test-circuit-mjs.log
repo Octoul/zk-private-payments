@@ -1,0 +1,12 @@
+$ node scripts/test-circuit.mjs
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:41:49-04:00
+FAIL honest invoice: witness accepted as expected (did not happen)
+ok   unit price above reference + markup: witness rejected as expected
+FAIL price exactly at the cap (680000 * 1.05): witness accepted as expected (did not happen)
+ok   quantity above certified quantity: witness rejected as expected
+ok   total does not match the breakdown: witness rejected as expected
+ok   negative price (field wrap-around): witness rejected as expected
+ok   markup outside 16 bits: witness rejected as expected
+# exit: 1
+# duration: 1s

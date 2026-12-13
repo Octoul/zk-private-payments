@@ -1,0 +1,12 @@
+$ npm run -s reject
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:47:01-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: invoices
+ℹ Method: reject
+
+ℹ null
+# exit: 0
+# duration: 14s

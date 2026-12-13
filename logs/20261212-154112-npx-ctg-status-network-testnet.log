@@ -1,0 +1,17 @@
+$ npx ctg status --network testnet
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:41:12-04:00
+✔ Project: zk-private-payments
+
+ℹ Network: testnet (flag)
+ℹ CONTRACT  CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
+ℹ ────────  ───────────  ─────────  ────────  ────────  ────────
+ℹ verifier  CDYIP…GSWX   9f669775   ✓         stale     —
+ℹ invoices  CDHMV…XJRE   f2549128   ✓         fresh     verifier
+⚠ Bindings stale for verifier (wasmHash changed since last generate) — run: npx ctg generate verifier --network testnet
+
+ℹ ZK circuits:
+ℹ   fair_price: up to date
+ℹ     ceremony: dev single-party
+# exit: 0
+# duration: 0s

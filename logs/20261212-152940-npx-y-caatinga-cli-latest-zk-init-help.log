@@ -1,0 +1,15 @@
+$ npx -y @caatinga/cli@latest zk init --help
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:29:40-04:00
+Usage: ctg zk init [options] [projectName]
+
+Scaffold a new ZK-enabled project or add ZK files to the current project
+
+Options:
+  -t, --template <template>  Template name (default: "zk-starter")
+  --minimal                  Scaffold a minimal ZK project without copying a
+                             template
+  --force                    Overwrite existing ZK scaffold files
+  -h, --help                 display help for command
+# exit: 0
+# duration: 1s

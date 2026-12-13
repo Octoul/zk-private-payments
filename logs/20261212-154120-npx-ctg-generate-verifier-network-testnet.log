@@ -1,0 +1,16 @@
+$ npx ctg generate verifier --network testnet
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:41:20-04:00
+ℹ Network: testnet (flag)
+Warning: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+✔ Client generated
+
+
+ℹ Contract: verifier
+ℹ Output: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/src/bindings/verifier
+ℹ Import path: ./src/bindings/verifier
+
+ℹ Next: import bindings from the import path above, then run npm run dev
+# exit: 0
+# duration: 2s

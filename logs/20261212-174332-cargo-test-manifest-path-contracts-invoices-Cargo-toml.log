@@ -1,0 +1,31 @@
+$ cargo test --manifest-path contracts/invoices/Cargo.toml
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:43:32-04:00
+   Compiling invoices v0.1.0 (/Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/contracts/invoices)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.73s
+     Running unittests src/lib.rs (contracts/invoices/target/debug/build/invoices/b9a88ef522cfefc1/out/invoices-b9a88ef522cfefc1)
+
+running 18 tests
+test test::fixtures_match_the_demo_milestone ... ok
+test test::milestone_needs_parties ... ok
+test test::invalid_terms_are_rejected ... ok
+test test::milestone_cannot_be_recreated ... ok
+test test::create_milestone_moves_the_ceiling_into_escrow ... ok
+test test::other_stages_are_sealed_by_parties_only ... ok
+test test::rounding_helpers ... ok
+test test::certification_cannot_exceed_budget ... ok
+test test::invoice_requires_certification ... ok
+test test::inflated_total_is_rejected ... ok
+test test::unknown_milestone_is_rejected ... ok
+test test::every_step_is_sealed_with_role_and_hash ... ok
+test test::full_flow_pays_contractor_and_refunds_client ... ok
+test test::proof_fails_if_certified_quantities_differ ... ok
+test test::proof_does_not_transfer_to_another_milestone ... ok
+test test::tampered_proof_is_rejected ... ok
+test test::replay_after_payment_is_rejected ... ok
+test test::rejected_invoice_can_be_resubmitted ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+# exit: 0
+# duration: 2s

@@ -1,0 +1,48 @@
+$ node scripts/seed-credit.mjs
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:23:08-04:00
+
+== 1. identities
+{
+  admin: 'GB5V2MMTBHYRZAIMGM5D5WYN3KRV67MY57L37MVIAYNHLE6ANKT5XTS5',
+  developer: 'GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ',
+  bank: 'GCUHK2NV4FOKYZUPWTMXE4TZJHETNASUMDARBEDDIJX3AICFAGBWEHQ6',
+  pool: 'GALQLJ3IURDIRCTORFVF7YISLK4UKELM5ULWZDDGOFY2ETQ2DHUXFHRR',
+  fiduciary: 'GCZP47KNDRHNUDMDVCWJTYAWYQAGUOZCJXPUY4P5IWC7D2QXD45WXSQM'
+}
+
+== 2. USDC for bank and pool
+octoul-bank: already 8200 USDC
+octoul-pool: already 3520 USDC
+
+== 3. credit
+$ ctg read credit.credit --network testnet -- --credit_id 1
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-192311-npx-ctg-read-credit-credit-network-testnet-credit-id-1.log (exit 0, 3s)
+$ ctg invoke credit.create_credit --network testnet --source octoul-bank -y -- --credit_id 1 --terms {"developer":"GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ","bank":"GCUHK2NV4FOKYZUPWTMXE4TZJHETNASUMDARBED
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-192314-npx-ctg-invoke-credit-create-credit-network-testnet-source-o.log (exit 0, 11s)
+$ ctg read credit.credit --network testnet -- --credit_id 1
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-192325-npx-ctg-read-credit-credit-network-testnet-credit-id-1.log (exit 0, 2s)
+$ ctg invoke credit.fund --network testnet --source octoul-bank -y -- --credit_id 1 --from GCUHK2NV4FOKYZUPWTMXE4TZJHETNASUMDARBEDDIJX3AICFAGBWEHQ6 --amount 81951219511
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-192327-npx-ctg-invoke-credit-fund-network-testnet-source-octoul-ban.log (exit 0, 6s)
+$ ctg invoke credit.fund --network testnet --source octoul-pool -y -- --credit_id 1 --from GALQLJ3IURDIRCTORFVF7YISLK4UKELM5ULWZDDGOFY2ETQ2DHUXFHRR --amount 35121951220
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-192333-npx-ctg-invoke-credit-fund-network-testnet-source-octoul-poo.log (exit 0, 11s)
+
+== 4. presales commitment (fiduciary) and covenant proof (developer)
+$ ctg invoke credit.set_presales_root --network testnet --source octoul-fiduciary -y -- --credit_id 1 --root 6218786950181942340305989820542899424976767258215161548870094032978781988511
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-192344-npx-ctg-invoke-credit-set-presales-root-network-testnet-sour.log (exit 0, 10s)
+$ ctg invoke credit.prove_covenant --network testnet --source octoul-client -y -- --credit_id 1 --proof {"a":"039a1bbb4645e11caab572fe9a3f024c8ad0d68be52be3d466def295c8a79ebeef09e1b91bcd2cfd89b2847b9d565382065b4c236aa5fe
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-192354-npx-ctg-invoke-credit-prove-covenant-network-testnet-source.log (exit 0, 10s)
+
+== 5. state
+$ ctg read credit.credit --network testnet -- --credit_id 1
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-192404-npx-ctg-read-credit-credit-network-testnet-credit-id-1.log (exit 0, 2s)
+{
+  covenant_ok: true,
+  senior_funded: '81951219511',
+  junior_funded: '35121951220',
+  disbursed: '0'
+}
+
+Next: approve Acta 3 in invoices, then `npm run credit:disburse`.
+# exit: 0
+# duration: 58s

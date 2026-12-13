@@ -1,0 +1,14 @@
+$ npx -y @caatinga/cli@3.14.2 zk init
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:29:45-04:00
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  No caatinga.config.ts found in the current directory. Run `ctg zk init <projectName>` to create a new project.
+
+  Code: CAATINGA_UNEXPECTED_ERROR
+──────────────────────────────────────────────────
+
+# exit: 1
+# duration: 2s

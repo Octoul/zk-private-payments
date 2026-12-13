@@ -1,0 +1,13 @@
+$ npx ctg read invoices.seals --network testnet -- --stage 1 --doc_id 3
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:47:57-04:00
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+✔ Read complete
+
+ℹ Contract: invoices
+ℹ Method: seals
+
+ℹ [{"action":"created","doc_hash":"1721595a1177b6f62427ad7ccdf1555f0381a3f0bc68f2ba447a2dbc00510ab5","ledger":6217665,"role":"client","signer":"GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ","timestamp":1797111977},{"action":"certified","doc_hash":"607731de5c8054269430acf14a208c0d0c1c23f0af7e0a2ae426d465395ccb4a","ledger":6217667,"role":"supervisr","signer":"GDI6YM46F457KX64N4DLYKPKHVXKJCF73ETDZK7PRYRWWXBRRCPR4EMA","timestamp":1797111987},{"action":"submitted","doc_hash":"dffc87da16a17d43426f939db1ddbb27506a13ff1bfd02d254ee2757be00e8ed","ledger":6217672,"role":"contractr","signer":"GCJVNNBRKVHFAV336JSMDCZW4QLU5AOCKAVYGGV7BHB7EN4A53TEEG3N","timestamp":1797112012},{"action":"rejected","doc_hash":"26e12fa6d2ed00655ea1ad27865ada295c302f0908786a417de9662398b13262","ledger":6217676,"role":"supervisr","signer":"GDI6YM46F457KX64N4DLYKPKHVXKJCF73ETDZK7PRYRWWXBRRCPR4EMA","timestamp":1797112032},{"action":"submitted","doc_hash":"5ee6ccabc14501fc6622fe84df5ab71695909a755427e2500eaf8dc8d6e99236","ledger":6217679,"role":"contractr","signer":"GCJVNNBRKVHFAV336JSMDCZW4QLU5AOCKAVYGGV7BHB7EN4A53TEEG3N","timestamp":1797112047},{"action":"approved","doc_hash":"b535bcba0cb7e9fe87578f0620123666b6a275a6bf63fd3110e208ec29106f85","ledger":6217681,"role":"supervisr","signer":"GDI6YM46F457KX64N4DLYKPKHVXKJCF73ETDZK7PRYRWWXBRRCPR4EMA","timestamp":1797112057}]
+# exit: 0
+# duration: 3s

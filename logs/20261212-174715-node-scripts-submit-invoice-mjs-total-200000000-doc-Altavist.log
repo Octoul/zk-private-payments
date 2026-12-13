@@ -1,0 +1,12 @@
+$ node scripts/submit-invoice.mjs --total 200000000 --doc Altavista 93 / Acta 3 / v2 inflada
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:47:15-04:00
+invoices CAMF4PG7KHCGJITGFROAC5TZEL6JHXWUBYOA22CQ3XVHJ2XZXTZ53IEB (from caatinga.artifacts.json)
+milestone 3, total 200000000, proof as generated
+simulation: HostError: Error(Contract, #3)
+tx 70949c531afee9070016d1136f6446a5c75438eaf06ce3281ed98a61d8eb787a
+https://stellar.expert/explorer/testnet/tx/70949c531afee9070016d1136f6446a5c75438eaf06ce3281ed98a61d8eb787a
+status: FAILED
+operation result: invokeHostFunctionTrapped
+# exit: 1
+# duration: 8s

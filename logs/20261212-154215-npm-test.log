@@ -1,0 +1,61 @@
+$ npm test
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:42:15-04:00
+
+> zk-private-payments@0.1.0 test
+> npm run test:circuit && npm run test:contracts
+
+
+> zk-private-payments@0.1.0 test:circuit
+> node scripts/test-circuit.mjs
+
+ok   honest invoice: witness accepted as expected
+ok   unit price above reference + markup: witness rejected as expected
+ok   price exactly at the cap (680000 * 1.05): witness accepted as expected
+ok   quantity above certified quantity: witness rejected as expected
+ok   total does not match the breakdown: witness rejected as expected
+ok   negative price (field wrap-around): witness rejected as expected
+ok   markup outside 16 bits: witness rejected as expected
+7 circuit cases passed
+
+> zk-private-payments@0.1.0 test:contracts
+> cargo test --manifest-path contracts/verifier/Cargo.toml && cargo test --manifest-path contracts/invoices/Cargo.toml
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running unittests src/lib.rs (contracts/verifier/target/debug/build/verifier/643ab7a56a9f8959/out/verifier-643ab7a56a9f8959)
+
+running 6 tests
+test test::constructor_stores_admin ... ok
+test test::admin_and_upgrade_return_admin_not_set_without_an_admin ... ok
+test test::upgrade_rejects_unsigned_call ... ok
+test test::upgrade_rejects_non_admin ... ok
+test test::upgrade_requires_admin_auth ... ok
+test test::test ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+   Doc-tests verifier
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s
+     Running unittests src/lib.rs (contracts/invoices/target/debug/build/invoices/b9a88ef522cfefc1/out/invoices-b9a88ef522cfefc1)
+
+running 10 tests
+test test::fixtures_match_the_demo_milestone ... ok
+test test::unknown_milestone_is_rejected ... ok
+test test::wrong_item_count_is_rejected ... ok
+test test::tampered_proof_is_rejected ... ok
+test test::inflated_total_is_rejected ... ok
+test test::proof_fails_if_reference_prices_change ... ok
+test test::valid_proof_is_accepted_and_recorded ... ok
+test test::milestone_is_locked_after_invoice ... ok
+test test::replay_is_rejected ... ok
+test test::proof_does_not_transfer_to_another_milestone ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+# exit: 0
+# duration: 2s

@@ -1,0 +1,11 @@
+$ node scripts/submit-invoice.mjs --total 200000000
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:39:51-04:00
+invoices CDHMVRRLQVF7ELRVZFZSQMZQ5ANQDSBG3TV2LYSDOQFIYG6DZRK2XJRE (from caatinga.artifacts.json)
+milestone 3, total 200000000, proof as generated
+simulation: HostError: Error(Contract, #3)
+tx 55b880e14373282591a416d96bea5fdc5e2445495996122d7b06a5ac5cb1f8f7
+https://stellar.expert/explorer/testnet/tx/55b880e14373282591a416d96bea5fdc5e2445495996122d7b06a5ac5cb1f8f7
+status: FAILED
+# exit: 1
+# duration: 7s

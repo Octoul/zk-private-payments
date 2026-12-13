@@ -1,0 +1,13 @@
+$ npx ctg read invoices.milestone --network testnet -- --milestone_id 3
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T18:24:40-04:00
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+✔ Read complete
+
+ℹ Contract: invoices
+ℹ Method: milestone
+
+ℹ null
+# exit: 0
+# duration: 2s

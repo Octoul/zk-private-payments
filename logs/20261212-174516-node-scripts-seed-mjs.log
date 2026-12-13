@@ -1,0 +1,53 @@
+$ node scripts/seed.mjs
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:45:16-04:00
+
+== 1. identities
+✅ Key saved with alias octoul-client in "/Users/emanuelbenavides/.config/stellar/identity/octoul-client.toml"
+✅ Account octoul-client funded on "Test SDF Network ; September 2015"
+created and funded octoul-client
+✅ Key saved with alias octoul-supervisor in "/Users/emanuelbenavides/.config/stellar/identity/octoul-supervisor.toml"
+✅ Account octoul-supervisor funded on "Test SDF Network ; September 2015"
+created and funded octoul-supervisor
+{
+  admin: 'GB5V2MMTBHYRZAIMGM5D5WYN3KRV67MY57L37MVIAYNHLE6ANKT5XTS5',
+  client: 'GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ',
+  supervisor: 'GDI6YM46F457KX64N4DLYKPKHVXKJCF73ETDZK7PRYRWWXBRRCPR4EMA',
+  contractor: 'GCJVNNBRKVHFAV336JSMDCZW4QLU5AOCKAVYGGV7BHB7EN4A53TEEG3N'
+}
+
+== 2. USDC trustlines
+octoul-client: USDC trustline 7a5da6af7cdc4b9eab0d07b43c447922c5e1bc67c4a61704f337b3d4e13aa2c9
+octoul-contractor: USDC trustline 1defbd31c892ada5e9ffa00a763134e25933ba6d279b3301a1447f6ff5189174
+
+== 3. USDC for the client via the testnet DEX
+helper merged into client (+10.000 XLM) a7270e453ee0538f3bf3a4245a38dd0332c5f32755e9b39c909df33b6226ae06
+bought 43100 USDC with XLM e53529d400e93c97b86d3d02c5d6105ad5b9ae0bc90a9086088d02dcee53a13b
+client USDC: 43100 (escrow needs 43050)
+
+== 4. contract calls via Caatinga
+invoices CAMF4PG7KHCGJITGFROAC5TZEL6JHXWUBYOA22CQ3XVHJ2XZXTZ53IEB
+$ ctg invoke invoices.set_parties --network testnet --source octoul-zk-admin -y -- --client GCRJTNFMSQDZYYOAFBC2UJT4I3JD4KNIHN7EKV7L6SISXLZWN7EJOGUJ --supervisor GDI6YM46F457KX64N4DLYKPKHVXKJCF73ETDZK7PRYRWWXBRRCPR4EMA --contractor GCJVNNBRKVHFAV336JSMDCZW4QLU5AOCKAVYGGV7BHB7EN4A53TEEG3N
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-174553-npx-ctg-invoke-invoices-set-parties-network-testnet-source-o.log (exit 0, 12s)
+$ ctg read invoices.milestone --network testnet -- --milestone_id 3
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-174605-npx-ctg-read-invoices-milestone-network-testnet-milestone-id.log (exit 0, 2s)
+$ ctg invoke invoices.create_milestone --network testnet --source octoul-client -y -- --milestone_id 3 --markup_bps 500 --rate 410000 --ref_price [680000,5200,38000,42000] --budget_qty [125,10000,310,460] --terms_hash 1721595a1177b6f62427ad7ccdf1555f0381a3f0bc68f2ba447a2dbc00510ab5
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-174607-npx-ctg-invoke-invoices-create-milestone-network-testnet-sou.log (exit 0, 13s)
+$ ctg invoke invoices.certify --network testnet --source octoul-supervisor -y -- --milestone_id 3 --cert_qty [120,9800,300,450] --doc_hash 607731de5c8054269430acf14a208c0d0c1c23f0af7e0a2ae426d465395ccb4a
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-174620-npx-ctg-invoke-invoices-certify-network-testnet-source-octou.log (exit 0, 7s)
+
+== 5. state
+$ ctg read invoices.milestone --network testnet -- --milestone_id 3
+[log] /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments/logs/20261212-174627-npx-ctg-read-invoices-milestone-network-testnet-milestone-id.log (exit 0, 3s)
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+✔ Read complete
+
+ℹ Contract: invoices
+ℹ Method: milestone
+
+ℹ {"budget_qty":[125,10000,310,460],"cert_qty":[120,9800,300,450],"escrow":"430500000000","markup_bps":500,"rate":410000,"ref_price":[680000,5200,38000,42000],"status":1,"terms_hash":"1721595a1177b6f62427ad7ccdf1555f0381a3f0bc68f2ba447a2dbc00510ab5"}
+
+Next: npm run invoice (contractor bills), then npm run approve (supervisor pays).
+# exit: 0
+# duration: 74s

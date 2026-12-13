@@ -1,0 +1,19 @@
+$ npx ctg deploy invoices --upgrade --no-deps --verify-deps --network testnet --source octoul-zk-admin
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:43:48-04:00
+ℹ Network: testnet (flag)
+✔ Deploy complete
+
+ℹ [deployed] invoices
+ℹ   Contract ID: CAMF4PG7KHCGJITGFROAC5TZEL6JHXWUBYOA22CQ3XVHJ2XZXTZ53IEB
+ℹ Artifacts updated: caatinga.artifacts.json
+Warning: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+
+✔ Bindings generated
+ℹ   invoices → ./src/bindings/invoices
+
+ℹ Next:
+ℹ   npm run dev
+# exit: 0
+# duration: 24s

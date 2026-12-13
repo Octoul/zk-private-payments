@@ -1,0 +1,18 @@
+$ npx ctg read credit.disburse --network testnet -- --credit_id 1 --milestone_id 3
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:38:45-04:00
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Command failed: stellar contract invoke --id CC5TNQZDSMHEBRHTUSPCUFDXWFAGP3PYG2GVELGLYWECPMUE2G653IIC --source-account alice --send=no --network testnet -- disburse --credit_id 1 --milestone_id 3
+
+  Code: CAATINGA_INVOKE_FAILED
+
+  Hint: ❌ error: transaction simulation failed: HostError: Error(Contract, #9)
+──────────────────────────────────────────────────
+
+# exit: 1
+# duration: 2s

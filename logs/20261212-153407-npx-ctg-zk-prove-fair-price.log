@@ -1,0 +1,8 @@
+$ npx ctg zk prove fair_price
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:34:07-04:00
+ℹ Using cached snarkjs v0.7.5
+✔ Generated proof for circuit "fair_price"
+ℹ Proof written to: .artifacts/zk/fair_price/proof.json
+# exit: 0
+# duration: 1s

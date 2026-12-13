@@ -1,0 +1,11 @@
+$ node scripts/submit-invoice.mjs --doc Altavista 93 / Acta 3 / Cimentacion y sotanos / v2
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T17:47:23-04:00
+invoices CAMF4PG7KHCGJITGFROAC5TZEL6JHXWUBYOA22CQ3XVHJ2XZXTZ53IEB (from caatinga.artifacts.json)
+milestone 3, total 164435000, proof as generated
+tx acafa44c58605a687b9df607fdb8199fbf4f9ed97d0c50b3c7d2fd5d5235d357
+https://stellar.expert/explorer/testnet/tx/acafa44c58605a687b9df607fdb8199fbf4f9ed97d0c50b3c7d2fd5d5235d357
+status: SUCCESS
+invoice accepted: verified and sealed, waiting for the supervisor (status InReview)
+# exit: 0
+# duration: 5s

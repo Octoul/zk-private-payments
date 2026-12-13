@@ -1,0 +1,305 @@
+$ cargo install --locked --git https://github.com/iden3/circom --tag v2.2.2 circom
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:31:48-04:00
+    Updating git repository `https://github.com/iden3/circom`
+  Installing circom v2.2.2 (https://github.com/iden3/circom?tag=v2.2.2#e410b0d5)
+    Updating crates.io index
+warning: package `hermit-abi v0.3.1` in Cargo.lock is yanked in registry `crates-io`
+warning: package `cpufeatures v0.2.2` in Cargo.lock is yanked in registry `crates-io`
+warning: package `pest_generator v2.2.1` in Cargo.lock is yanked in registry `crates-io`
+warning: package `pest_meta v2.2.1` in Cargo.lock is yanked in registry `crates-io`
+warning: package `pest_derive v2.2.1` in Cargo.lock is yanked in registry `crates-io`
+warning: package `pest v2.2.1` in Cargo.lock is yanked in registry `crates-io`
+ Downloading crates ...
+  Downloaded crunchy v0.2.2
+  Downloaded atty v0.2.14
+  Downloaded bit-vec v0.6.3
+  Downloaded ascii-canvas v3.0.0
+  Downloaded dirs-sys-next v0.1.2
+  Downloaded autocfg v1.1.0
+  Downloaded bit-set v0.5.3
+  Downloaded block-buffer v0.10.2
+  Downloaded dirs-next v2.0.0
+  Downloaded cpufeatures v0.2.2
+  Downloaded ansi_term v0.12.1
+  Downloaded errno v0.3.1
+  Downloaded either v1.7.0
+  Downloaded codespan v0.9.5
+  Downloaded cfg-if v1.0.0
+  Downloaded bitflags v1.3.2
+  Downloaded ena v0.14.2
+  Downloaded once_cell v1.13.0
+  Downloaded digest v0.10.3
+  Downloaded lz_fnv v0.1.2
+  Downloaded codespan-reporting v0.9.5
+  Downloaded diff v0.1.13
+  Downloaded smallvec v1.13.2
+  Downloaded byteorder v1.4.3
+  Downloaded aho-corasick v0.7.18
+  Downloaded vec_map v0.8.2
+  Downloaded wast v39.0.0
+  Downloaded clap v2.34.0
+  Downloaded unicode-xid v0.2.3
+  Downloaded version_check v0.9.4
+  Downloaded parking_lot_core v0.9.7
+  Downloaded exitcode v1.1.2
+  Downloaded thiserror-impl v1.0.31
+  Downloaded phf_shared v0.10.0
+  Downloaded lazy_static v1.4.0
+  Downloaded pest_meta v2.2.1
+  Downloaded handlebars v4.3.3
+  Downloaded scopeguard v1.1.0
+  Downloaded sha-1 v0.10.0
+  Downloaded leb128 v0.2.5
+  Downloaded thiserror v1.0.31
+  Downloaded unicode-ident v1.0.2
+  Downloaded num_cpus v1.13.1
+  Downloaded fixedbitset v0.4.2
+  Downloaded new_debug_unreachable v1.0.4
+  Downloaded precomputed-hash v0.1.1
+  Downloaded termcolor v1.1.3
+  Downloaded threadpool v1.8.1
+  Downloaded itoa v1.0.2
+  Downloaded lalrpop-util v0.19.12
+  Downloaded lock_api v0.4.9
+  Downloaded string_cache v0.8.7
+  Downloaded rand v0.8.5
+  Downloaded pest_generator v2.2.1
+  Downloaded strsim v0.8.0
+  Downloaded rustc-hex v2.1.0
+  Downloaded siphasher v0.3.10
+  Downloaded spin v0.5.2
+  Downloaded pest_derive v2.2.1
+  Downloaded quote v1.0.20
+  Downloaded is-terminal v0.4.7
+  Downloaded num-iter v0.1.43
+  Downloaded getrandom v0.2.9
+  Downloaded ppv-lite86 v0.2.16
+  Downloaded parking_lot v0.12.1
+  Downloaded term v0.7.0
+  Downloaded generic-array v0.14.6
+  Downloaded textwrap v0.11.0
+  Downloaded tiny-keccak v2.0.2
+  Downloaded proc-macro2 v1.0.42
+  Downloaded typenum v1.15.0
+  Downloaded ryu v1.0.10
+  Downloaded unicode-width v0.1.9
+  Downloaded log v0.4.17
+  Downloaded io-lifetimes v1.0.10
+  Downloaded memchr v2.5.0
+  Downloaded ucd-trie v0.1.4
+  Downloaded serde v1.0.141
+  Downloaded serde_derive v1.0.141
+  Downloaded num-bigint-dig v0.8.4
+  Downloaded libm v0.2.3
+  Downloaded pest v2.2.1
+  Downloaded json v0.12.4
+  Downloaded serde_json v1.0.82
+  Downloaded petgraph v0.6.3
+  Downloaded lalrpop v0.19.12
+  Downloaded regex v1.6.0
+  Downloaded syn v1.0.98
+  Downloaded rustix v0.37.19
+  Downloaded regex-syntax v0.6.27
+  Downloaded libc v0.2.144
+   Compiling libc v0.2.144
+   Compiling autocfg v1.1.0
+   Compiling proc-macro2 v1.0.42
+   Compiling quote v1.0.20
+   Compiling unicode-ident v1.0.2
+   Compiling memchr v2.5.0
+   Compiling syn v1.0.98
+   Compiling serde v1.0.141
+   Compiling libm v0.2.3
+   Compiling cfg-if v1.0.0
+   Compiling num-bigint-dig v0.8.4
+   Compiling log v0.4.17
+   Compiling num-traits v0.2.19
+   Compiling num-iter v0.1.43
+   Compiling ppv-lite86 v0.2.16
+   Compiling unicode-width v0.1.9
+   Compiling spin v0.5.2
+   Compiling once_cell v1.13.0
+   Compiling lazy_static v1.4.0
+   Compiling smallvec v1.13.2
+   Compiling byteorder v1.4.3
+   Compiling aho-corasick v0.7.18
+   Compiling serde_derive v1.0.141
+   Compiling regex-syntax v0.6.27
+   Compiling getrandom v0.2.9
+   Compiling termcolor v1.1.3
+   Compiling rand_core v0.6.4
+   Compiling num-integer v0.1.46
+   Compiling codespan-reporting v0.9.5
+   Compiling lock_api v0.4.9
+   Compiling rand_chacha v0.3.1
+   Compiling ucd-trie v0.1.4
+   Compiling rand v0.8.5
+   Compiling io-lifetimes v1.0.10
+   Compiling parking_lot_core v0.9.7
+   Compiling codespan v0.9.5
+   Compiling dirs-sys-next v0.1.2
+   Compiling indexmap v1.9.3
+   Compiling rustix v0.37.19
+   Compiling scopeguard v1.1.0
+   Compiling rustc-hex v2.1.0
+   Compiling constant_tracking v2.0.0 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/constant_tracking)
+   Compiling crunchy v0.2.2
+   Compiling regex v1.6.0
+   Compiling dirs-next v2.0.0
+   Compiling errno v0.3.1
+   Compiling thiserror-impl v1.0.31
+   Compiling bitflags v1.3.2
+   Compiling siphasher v0.3.10
+   Compiling hashbrown v0.12.3
+   Compiling tiny-keccak v2.0.2
+   Compiling serde_json v1.0.82
+   Compiling phf_shared v0.10.0
+   Compiling thiserror v1.0.31
+   Compiling circom_algebra v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/circom_algebra)
+   Compiling pest v2.2.1
+   Compiling parking_lot v0.12.1
+   Compiling term v0.7.0
+   Compiling precomputed-hash v0.1.1
+   Compiling new_debug_unreachable v1.0.4
+   Compiling itoa v1.0.2
+   Compiling fixedbitset v0.4.2
+   Compiling pest_meta v2.2.1
+   Compiling bit-vec v0.6.3
+   Compiling ryu v1.0.10
+   Compiling pest_generator v2.2.1
+   Compiling either v1.7.0
+   Compiling itertools v0.10.5
+   Compiling program_structure v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/program_structure)
+   Compiling lalrpop-util v0.19.12
+   Compiling pest_derive v2.2.1
+   Compiling bit-set v0.5.3
+   Compiling petgraph v0.6.3
+   Compiling ascii-canvas v3.0.0
+   Compiling string_cache v0.8.7
+   Compiling is-terminal v0.4.7
+   Compiling ena v0.14.2
+   Compiling num_cpus v1.13.1
+   Compiling diff v0.1.13
+   Compiling unicode-xid v0.2.3
+   Compiling json v0.12.4
+   Compiling lalrpop v0.19.12
+   Compiling threadpool v1.8.1
+   Compiling handlebars v4.3.3
+   Compiling lz_fnv v0.1.2
+   Compiling constraint_writers v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/constraint_writers)
+   Compiling ansi_term v0.12.1
+   Compiling constraint_list v2.1.8 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/constraint_list)
+   Compiling atty v0.2.14
+warning: value assigned to `round_id` is never read
+   --> constraint_list/src/constraint_simplification.rs:639:9
+    |
+639 |         round_id += 1;
+    |         ^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling textwrap v0.11.0
+   Compiling strsim v0.8.0
+   Compiling dag v2.2.0 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/dag)
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> dag/src/lib.rs:34:21
+   |
+34 |     pub fn new(dag: &DAG) -> Tree {
+   |                     ^^^^     ^^^^ the same lifetime is hidden here
+   |                     |
+   |                     the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+   |
+34 |     pub fn new(dag: &DAG) -> Tree<'_> {
+   |                                  ++++
+
+   Compiling code_producers v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/code_producers)
+   Compiling leb128 v0.2.5
+   Compiling vec_map v0.8.2
+   Compiling clap v2.34.0
+   Compiling wast v39.0.0
+   Compiling compiler v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/compiler)
+   Compiling type_analysis v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/type_analysis)
+warning: field `name` is never read
+  --> compiler/src/hir/analysis_utilities.rs:18:9
+   |
+17 | pub struct GenericFunction {
+   |            --------------- field in this struct
+18 |     pub name: String,
+   |         ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling constraint_generation v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/constraint_generation)
+warning: `dag` (lib) generated 1 warning (run `cargo fix --lib -p dag` to apply 1 suggestion)
+   Compiling exitcode v1.1.2
+warning: fields `full_name`, `dag_offset`, and `dag_jump` are never read
+  --> constraint_generation/src/execution_data/executed_bus.rs:9:9
+   |
+ 8 | pub struct BusConnexion{
+   |            ------------ fields in this struct
+ 9 |     pub full_name: String,
+   |         ^^^^^^^^^
+10 |     pub inspect: BusData,
+11 |     pub dag_offset: usize,
+   |         ^^^^^^^^^^
+12 |     pub dag_jump: usize,
+   |         ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `report_name` and `bus_id` are never read
+  --> constraint_generation/src/execution_data/executed_bus.rs:18:9
+   |
+16 | pub struct ExecutedBus {
+   |            ----------- fields in this struct
+17 |     pub bus_name: String,
+18 |     pub report_name: String,
+   |         ^^^^^^^^^^^
+...
+23 |     pub bus_id: Option<usize>,
+   |         ^^^^^^
+
+warning: field `name` is never read
+  --> constraint_generation/src/execution_data/type_definitions.rs:44:9
+   |
+43 | pub struct BusData {
+   |            ------- field in this struct
+44 |     pub name: String,
+   |         ^^^^
+
+warning: field `tag_access` is never read
+  --> constraint_generation/src/execution_data/type_definitions.rs:82:9
+   |
+77 | pub struct AccessingInformation {
+   |            -------------------- field in this struct
+...
+82 |     pub tag_access: Option<String>
+   |         ^^^^^^^^^^
+
+warning: `constraint_list` (lib) generated 1 warning
+   Compiling parser v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/parser)
+warning: `compiler` (lib) generated 1 warning
+warning: `constraint_generation` (lib) generated 4 warnings
+   Compiling circom v2.2.2 (/Users/emanuelbenavides/.cargo/git/checkouts/circom-b602d4d383860676/e410b0d/circom)
+warning: unused dependency `exitcode`
+  --> circom/Cargo.toml:26:1
+   |
+26 | exitcode = "1.1.2"
+   | ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `exitcode`
+warning: `circom` (manifest) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 44.69s
+warning: the following packages contain code that will be rejected by a future version of Rust: num-bigint-dig v0.8.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+  Installing /Users/emanuelbenavides/.cargo/bin/circom
+   Installed package `circom v2.2.2 (https://github.com/iden3/circom?tag=v2.2.2#e410b0d5)` (executable `circom`)
+# exit: 0
+# duration: 45s

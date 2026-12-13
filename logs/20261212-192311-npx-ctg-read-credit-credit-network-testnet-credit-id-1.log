@@ -1,0 +1,13 @@
+$ npx ctg read credit.credit --network testnet -- --credit_id 1
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T19:23:11-04:00
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+✔ Read complete
+
+ℹ Contract: credit
+ℹ Method: credit
+
+ℹ null
+# exit: 0
+# duration: 3s

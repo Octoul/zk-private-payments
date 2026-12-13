@@ -1,0 +1,12 @@
+$ npx ctg invoke invoices.set_milestone --network testnet --source octoul-zk-admin -y -- --milestone_id 3 --contractor GCJVNNBRKVHFAV336JSMDCZW4QLU5AOCKAVYGGV7BHB7EN4A53TEEG3N --markup_bps 500 --ref_price [680000,5200,38000,42000] --cert_qty [120,9800,300,450]
+# cwd: /Users/emanuelbenavides/Desktop/Proyectos-Activos/BIM-Blockchain/octoul/zk-private-payments
+# started: 2026-12-12T15:39:09-04:00
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: invoices
+ℹ Method: set_milestone
+
+ℹ null
+# exit: 0
+# duration: 9s
