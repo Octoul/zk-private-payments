@@ -50,6 +50,15 @@ export function ActaView(props: {
 
   return (
     <main className="view on" id="view-acta">
+      <div className={`action-strip${(role === "supervisor" && st === 2) || (role === "contractor" && (st === 1 || st === 3)) ? " mine" : ""}`} data-testid="action-strip">
+        {role === "supervisor" && st === 2 ? (
+          <><span className="lbl">Tu acción</span><b>Aprobar el Acta 3</b><span className="muted">Verificación superada · libera el pago al contratista</span><div className="grow" /><button className="btn primary sm" onClick={() => setModal("approve")}><PenLine />Aprobar y liberar pago</button></>
+        ) : role === "contractor" && (st === 1 || st === 3) ? (
+          <><span className="lbl">Tu acción</span><b>{st === 3 ? "Corregir y reenviar el Acta 3" : "Presentar el Acta 3"}</b><span className="muted">Diligencia las cantidades ejecutadas abajo</span></>
+        ) : (
+          <><span className="lbl">Sin acciones para ti</span><span className="muted">{info.bic ? `Ball in Court: ${PEOPLE[info.bic].label} · ${PEOPLE[info.bic].name}` : "Acta cerrada: sellada y pagada"}</span></>
+        )}
+      </div>
       <div className="detail-grid">
         <article className="card">
           <div className="doc-head">
@@ -93,7 +102,7 @@ export function ActaView(props: {
             <Compose acta={acta} d={d} accounts={props.accounts!} onDone={props.onSubmitted} onBlocked={props.onBlocked} onHold={setHoldCompose} />
           ) : null}
 
-          <details className="tech fold-detail" data-testid="acta-detail">
+          <details className="tech fold-detail" data-testid="acta-detail" open>
           <summary><List />Ver detalle del acta<small className="muted">Ítems, verificación, firmas e historial</small><ChevronDown className="chev" /></summary>
           <div className="tabs" role="tablist">
             {(
@@ -522,7 +531,7 @@ function Drawer(props: {
 
       <CreditLink d={d} credit={props.credit} />
 
-      <details className="tech drawer-fold">
+      <details className="tech drawer-fold" open>
       <summary><BadgeCheck />Ver firmantes y saldos<ChevronDown className="chev" /></summary>
       <section>
         <h4>Firmantes</h4>

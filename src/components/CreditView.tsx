@@ -79,6 +79,7 @@ export function CreditView(props: Props) {
     ? <Pill kind="rej" icon={<Lock />}>Desembolsos frenados</Pill>
     : c.covenant_ok ? <Pill kind="ok" icon={<Check />}>Al día</Pill> : <Pill kind="rev">Cobertura por probar</Pill>;
   const tab = props.tab;
+  const covProps = { state, c, role, accountsReady: props.accounts !== null, setModal };
 
   return (
     <main className="view on" id="view-credito">
@@ -99,17 +100,16 @@ export function CreditView(props: Props) {
         </div>
       </div>
 
-      <section className="card summary" aria-label="Estado del crédito" data-testid="credit-summary">
-        <div className="sum-main">
-          <div className="sum-pill">{statusPill}</div>
-          <div className="sum-amt"><small>Desembolsado de {fmtCopM(Number(t.loan_cop))} COP</small><b>{fmtCopM(S(c.disbursed).cop)}<span>COP</span></b></div>
-          <div className="sum-bic">
-            <small>Ball in Court</small>
-            <b><span className={`avatar ${PEOPLE[next.who].avatar}`}>{PEOPLE[next.who].initials}</span>{creditLabel(next.who)} · {next.text}</b>
-          </div>
-        </div>
-        <div className="sum-act">{next.action}</div>
-      </section>
+      <div className="action-strip" data-testid="credit-summary">
+        {statusPill}
+        <span className="muted">Desembolsado <b className="num">{fmtCopM(S(c.disbursed).cop)} COP</b> de {fmtCopM(Number(t.loan_cop))} COP</span>
+        <span className="sep" />
+        <span className="lbl">Ball in Court</span>
+        <span className={`avatar sm ${PEOPLE[next.who].avatar}`}>{PEOPLE[next.who].initials}</span>
+        <b>{creditLabel(next.who)} · {next.text}</b>
+        <div className="grow" />
+        {next.action}
+      </div>
 
       {tab === "resumen" ? (
         <>
@@ -120,17 +120,17 @@ export function CreditView(props: Props) {
             <Kpi label="Por desembolsar" cop={S(undisbursed(c)).cop} usd={S(undisbursed(c)).usd} sub="Bloqueado hasta cada acta aprobada" />
             <Kpi label="Intereses causados" cop={S(interestAccrued(c)).cop} usd={S(interestAccrued(c)).usd} sub={c.disbursed > 0n ? `Al ${fmtDateTime(c.last_accrual)}` : "Corren desde el primer desembolso"} />
           </section>
-          <section className="card fold">
-            <details className="tech" style={{ borderTop: 0 }}>
-              <summary><Users />Ver detalle de tramos<ChevronDown className="chev" /></summary>
-              <div className="body">
-                <div className="tranches">
-                  <TrancheCard role="bank" kind="Tramo senior" tr={c.senior} pct={t.senior_bps / 100} rate={t.senior_rate_bps / 100} S={S} />
-                  <TrancheCard role="pool" kind="Tramo junior" tr={c.junior} pct={100 - t.senior_bps / 100} rate={t.junior_rate_bps / 100} S={S} />
-                </div>
+          <div className="credit-grid">
+            <div className="col">
+              <div className="tranches">
+                <TrancheCard role="bank" kind="Tramo senior" tr={c.senior} pct={t.senior_bps / 100} rate={t.senior_rate_bps / 100} S={S} />
+                <TrancheCard role="pool" kind="Tramo junior" tr={c.junior} pct={100 - t.senior_bps / 100} rate={t.junior_rate_bps / 100} S={S} />
               </div>
-            </details>
-          </section>
+              <Disbursements state={state} c={c} acta={props.acta} role={role} accountsReady={props.accounts !== null} onDisburse={() => setModal("disburse")} S={S} />
+              <Waterfall c={c} role={role} accountsReady={props.accounts !== null} onRepay={() => setModal("repay")} S={S} />
+            </div>
+            <CovenantCard {...covProps} />
+          </div>
         </>
       ) : null}
 
@@ -152,7 +152,30 @@ export function CreditView(props: Props) {
         </>
       ) : null}
 
-      {tab === "cobertura" ? (
+      {tab === "cobertura" ? <CovenantCard {...covProps} /> : null}
+
+      {modal === "root" && props.accounts ? (
+        <RootModal c={c} accounts={props.accounts} onClose={() => setModal(null)} onTx={props.onTx} />
+      ) : null}
+      {modal === "prove" && props.accounts ? (
+        <ProveModal c={c} accounts={props.accounts} onClose={() => setModal(null)} onTx={props.onTx} />
+      ) : null}
+      {modal === "disburse" && props.accounts ? (
+        <DisburseModal c={c} acta={props.acta} role={role} accounts={props.accounts} onClose={() => setModal(null)} onTx={props.onTx} onError={props.onError} />
+      ) : null}
+      {modal === "repay" && props.accounts ? (
+        <RepayModal c={c} accounts={props.accounts} onClose={() => setModal(null)} onTx={props.onTx} onError={props.onError} S={S} />
+      ) : null}
+      {actaStatus === undefined ? null : <span hidden data-testid="acta-status" data-status={actaStatus} />}
+    </main>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+function CovenantCard({ state, c, role, accountsReady, setModal }: { state: CreditState; c: Credit.Credit; role: Role; accountsReady: boolean; setModal: (m: ModalKind) => void }) {
+  const t = c.terms;
+  return (
         <section className="card drawer cov-panel" aria-label="Cobertura de preventas" data-testid="covenant">
           <div className="hd"><ShieldCheck className="sv" /><h3>Cobertura de preventas</h3><div className="grow" />
             {c.covenant_ok ? <Pill kind="ok" icon={<Check />}>Cumple</Pill> : c.presales_root == null ? <Pill kind="draft">Sin preventas</Pill> : <Pill kind="rev">Por probar</Pill>}
@@ -167,19 +190,19 @@ export function CreditView(props: Props) {
           <section>
             {role === "fiduciary" ? (
               <div className="act-col">
-                <button className="btn primary" onClick={() => setModal("root")} disabled={!props.accounts} data-testid="register-presales"><FileCheck />Registrar preventas</button>
+                <button className="btn primary" onClick={() => setModal("root")} disabled={!accountsReady} data-testid="register-presales"><FileCheck />Registrar preventas</button>
                 <p className="role-hint"><Info />Registra la huella de las preventas en fiducia. La cobertura vuelve a quedar por probar.</p>
               </div>
             ) : role === "client" ? (
               <div className="act-col">
-                <button className={`btn${c.covenant_ok ? "" : " primary"}`} onClick={() => setModal("prove")} disabled={!props.accounts || c.presales_root == null} data-testid="prove-covenant"><ShieldCheck />{c.covenant_ok ? "Probar cobertura de nuevo" : "Probar cobertura"}</button>
+                <button className={`btn${c.covenant_ok ? "" : " primary"}`} onClick={() => setModal("prove")} disabled={!accountsReady || c.presales_root == null} data-testid="prove-covenant"><ShieldCheck />{c.covenant_ok ? "Probar cobertura de nuevo" : "Probar cobertura"}</button>
                 <p className="role-hint"><Info />La prueba se genera en este navegador con los montos de las preventas. Solo sale la prueba.</p>
               </div>
             ) : (
               <p className="role-hint"><Info />Registrar preventas le corresponde a la fiducia y probar la cobertura a la promotora. Cambia de rol en tu avatar, en Ver como.</p>
             )}
           </section>
-          <details className="tech">
+          <details className="tech" open>
             <summary><Eye />Ver detalle<ChevronDown className="chev" /></summary>
             <div className="body">
               <dl className="kv cov">
@@ -222,26 +245,8 @@ export function CreditView(props: Props) {
             </div>
           </details>
         </section>
-      ) : null}
-
-      {modal === "root" && props.accounts ? (
-        <RootModal c={c} accounts={props.accounts} onClose={() => setModal(null)} onTx={props.onTx} />
-      ) : null}
-      {modal === "prove" && props.accounts ? (
-        <ProveModal c={c} accounts={props.accounts} onClose={() => setModal(null)} onTx={props.onTx} />
-      ) : null}
-      {modal === "disburse" && props.accounts ? (
-        <DisburseModal c={c} acta={props.acta} role={role} accounts={props.accounts} onClose={() => setModal(null)} onTx={props.onTx} onError={props.onError} />
-      ) : null}
-      {modal === "repay" && props.accounts ? (
-        <RepayModal c={c} accounts={props.accounts} onClose={() => setModal(null)} onTx={props.onTx} onError={props.onError} S={S} />
-      ) : null}
-      {actaStatus === undefined ? null : <span hidden data-testid="acta-status" data-status={actaStatus} />}
-    </main>
   );
 }
-
-// ---------------------------------------------------------------------------
 
 type Scale = (stroops: bigint) => { usd: number; cop: number };
 const fmtNum = (n: number) => new Intl.NumberFormat("es-CO").format(n);
@@ -310,6 +315,15 @@ function Disbursements(props: {
         <span className="note"><Stamp />Cada desembolso lo libera un acta aprobada y sellada por la interventoría: {seniorPct} % banco, {100 - seniorPct} % inversionistas.</span>
       </div>
       <ol className="disb">
+        {SAMPLE_DISB.filter((x) => !others.some((d) => d.milestone_id === x.m)).map((x) => (
+          <li className="done sample" key={x.id} data-testid={`disb-sample-${x.m}`} title="Desembolso de ejemplo: muestra el ciclo completo. Solo el Acta 3 está en el registro público.">
+            <span className="mk"><Check /></span>
+            <div className="what"><b><span className="id">{x.id}</span>{x.title}</b><small><span className="tag-ej" style={{ marginLeft: 0, marginRight: 6 }}>Ejemplo</span>Desembolsado el {x.date}</small></div>
+            <div className="amt"><b>{fmtCop(x.cop)}</b><small>COP</small></div>
+            <div className="split"><span><i className="sw-s" />Banco {fmtCopM(splitCop(x.cop).senior)}</span><span><i className="sw-j" />Inversionistas {fmtCopM(splitCop(x.cop).junior)}</span></div>
+            <div className="st"><Pill kind="ok" icon={<Check />}>Desembolsado</Pill></div>
+          </li>
+        ))}
         {others.map((d) => <DoneRow key={d.milestone_id} d={d} S={S} title={`Acta ${d.milestone_id}`} />)}
         {live ? (
           <DoneRow d={live} S={S} title="Acta 3 · Cimentación y sótanos" id="AP‑003" />
@@ -347,6 +361,11 @@ function Disbursements(props: {
     </section>
   );
 }
+
+const SAMPLE_DISB = [
+  { m: 1, id: "AP‑001", title: "Acta 1 · Preliminares y descapote", cop: 58_240_000, date: "08 oct 2026" },
+  { m: 2, id: "AP‑002", title: "Acta 2 · Pantallas y excavación", cop: 96_115_000, date: "12 nov 2026" },
+];
 
 function DoneRow({ d, S, title, id }: { d: DisbursementWithTx; S: Scale; title: string; id?: string }) {
   return (

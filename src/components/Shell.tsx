@@ -39,6 +39,10 @@ function useOutside(open: boolean, close: () => void) {
   return ref;
 }
 
+function toolOf() {
+  return window.location.hash.startsWith("#credito") ? "Crédito constructor" : "Aprobaciones";
+}
+
 export function TopBar(props: {
   role: Role;
   onRole: (r: Role) => void;
@@ -48,11 +52,12 @@ export function TopBar(props: {
   /** Roles with a local demo identity. */
   available: Role[];
 }) {
+  const [tool, setTool] = useState(toolOf());
   const [menu, setMenu] = useState(false);
   const menuRef = useOutside(menu, () => setMenu(false));
   const me = PEOPLE[props.role];
   useEffect(() => {
-    const close = () => setMenu(false);
+    const close = () => { setMenu(false); setTool(toolOf()); };
     window.addEventListener("hashchange", close);
     return () => window.removeEventListener("hashchange", close);
   }, []);
@@ -61,6 +66,7 @@ export function TopBar(props: {
     <header className="topbar">
       <a className="brand" href="#lista"><span className="brand-mark"><Hexagon /></span><span>Octoul</span></a>
       <div className="bar-proj"><small>{PROJECT.company}</small><b>{PROJECT.code} · {PROJECT.name}</b></div>
+      <div className="bar-proj bar-tool"><small>Herramienta</small><b>{tool}</b></div>
       <div className="bar-spacer" />
       <div className="me-wrap" ref={menuRef}>
         <button
