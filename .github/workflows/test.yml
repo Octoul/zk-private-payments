@@ -1,0 +1,30 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            contracts/verifier
+            contracts/invoices
+      - run: npm ci
+      # Circuit: cheating invoices cannot produce a witness, so no proof exists for them.
+      - run: npm run test:circuit
+      # Contracts: the committed proof is accepted; inflated, tampered, replayed and
+      # cross-milestone proofs are rejected with InvalidProof / AlreadyInvoiced.
+      - run: npm run test:contracts
+      - run: npx ctg status --network testnet --strict

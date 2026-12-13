@@ -1,0 +1,10 @@
+node_modules/
+dist/
+contracts/*/target/
+.env.local
+.env
+*.wtns
+.artifacts/zk/*/circuit_0000.zkey
+.artifacts/zk/*/proof.valid.json
+.artifacts/zk/*/public.valid.json
+.DS_Store

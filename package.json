@@ -1,0 +1,75 @@
+{
+  "name": "zk-private-payments",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "npm run test:circuit && npm run test:contracts",
+    "test:contracts": "cargo test --manifest-path contracts/verifier/Cargo.toml && cargo test --manifest-path contracts/invoices/Cargo.toml",
+    "test:circuit": "node scripts/test-circuit.mjs",
+    "zk:build": "ctg zk build fair_price --embed-vk",
+    "zk:prove": "ctg zk prove fair_price && node scripts/gen-fixtures.mjs",
+    "zk:verify": "ctg zk invoke fair_price --embed-vk --network testnet --source ${CAATINGA_SOURCE:-octoul-zk-admin}",
+    "deploy": "ctg build && ctg deploy --network testnet --source ${CAATINGA_SOURCE:-octoul-zk-admin}",
+    "invoice": "node scripts/submit-invoice.mjs",
+    "invoice:inflated": "node scripts/submit-invoice.mjs --total 200000000",
+    "invoice:tampered": "node scripts/submit-invoice.mjs --tamper-proof",
+    "demo": "./scripts/demo.sh",
+    "seed": "node scripts/seed.mjs",
+    "approve": "ctg invoke invoices.approve --network testnet --source octoul-supervisor -y -- --milestone_id 3 --doc_hash $(printf 'Altavista 93 / Aprobacion acta 3' | shasum -a 256 | cut -c1-64)",
+    "reject": "ctg invoke invoices.reject --network testnet --source octoul-supervisor -y -- --milestone_id 3 --doc_hash $(printf 'Altavista 93 / Observaciones acta 3' | shasum -a 256 | cut -c1-64)",
+    "seals": "ctg read invoices.seals --network testnet -- --stage 1 --doc_id 3",
+    "reset": "ctg deploy invoices --upgrade --no-deps --network testnet --source octoul-zk-admin && node scripts/seed.mjs",
+    "milestone": "ctg read invoices.milestone --network testnet -- --milestone_id 3",
+    "balances": "node scripts/balances.mjs",
+    "seed:credit": "node scripts/seed-credit.mjs",
+    "credit": "ctg read credit.credit --network testnet -- --credit_id 1",
+    "credit:disburse": "ctg invoke credit.disburse --network testnet --source octoul-client -y -- --credit_id 1 --milestone_id 3",
+    "credit:disbursements": "ctg read credit.disbursements --network testnet -- --credit_id 1"
+  },
+  "dependencies": {
+    "@caatinga/client": "^3.14.2",
+    "@caatinga/core": "^3.14.2",
+    "@caatinga/zk": "^3.14.2",
+    "@creit.tech/stellar-wallets-kit": "^2.3.0",
+    "@stellar/stellar-sdk": "^16.0.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "buffer": "^6.0.3",
+    "lucide-react": "^1.91.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "snarkjs": "0.7.5",
+    "vite": "^6.0.6"
+  },
+  "devDependencies": {
+    "@caatinga/cli": "^3.14.2",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "uuid": "^14.0.0",
+    "ws": "^8.21.0",
+    "axios": "^1.17.1",
+    "zod": "^4.6.6",
+    "@trezor/connect-web": "file:./src/stubs/empty-wallet-dep",
+    "@trezor/connect-plugin-stellar": "file:./src/stubs/empty-wallet-dep",
+    "@hot-wallet/sdk": "file:./src/stubs/hot-wallet-sdk",
+    "@creit.tech/stellar-wallets-kit": {
+      "@trezor/connect-web": "file:./src/stubs/empty-wallet-dep",
+      "@trezor/connect-plugin-stellar": "file:./src/stubs/empty-wallet-dep",
+      "@hot-wallet/sdk": "file:./src/stubs/hot-wallet-sdk"
+    },
+    "@reown/appkit-utils": {
+      "@safe-global/safe-apps-sdk": "-",
+      "@safe-global/safe-apps-provider": "-"
+    },
+    "@safe-global/safe-apps-sdk": {
+      "@safe-global/safe-gateway-typescript-sdk": "-"
+    }
+  }
+}

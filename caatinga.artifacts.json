@@ -1,0 +1,184 @@
+{
+  "project": "zk-private-payments",
+  "networks": {
+    "testnet": {
+      "contracts": {
+        "verifier": {
+          "contractId": "CDYIPQ6MLC4UGB4OISDHSI4RGYLZCEHNA4QVD54EBO7YOPUTA3SRGSWX",
+          "wasmHash": "9f66977539ceb4af04701130800356d504c70e700d13378e520fe776e7ccaa4e",
+          "deployedAt": "2026-12-12T19:36:13.401Z",
+          "sourcePath": "./contracts/verifier",
+          "wasmPath": "./contracts/verifier/target/wasm32v1-none/release/verifier.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "admin": "GB5V2MMTBHYRZAIMGM5D5WYN3KRV67MY57L37MVIAYNHLE6ANKT5XTS5"
+          },
+          "history": [
+            {
+              "contractId": "CDYIPQ6MLC4UGB4OISDHSI4RGYLZCEHNA4QVD54EBO7YOPUTA3SRGSWX",
+              "wasmHash": "becf4313a229e3d4e0ff41795893b45cef511ecd7228a684ad1f08c913b31099",
+              "deployedAt": "2026-12-12T19:35:04.277Z",
+              "supersededAt": "2026-12-12T19:36:13.403Z",
+              "reason": "upgrade",
+              "upgradeType": "in-place",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-12T19:35:04.275Z",
+                "checksum": "becf4313a229e3d4e0ff41795893b45cef511ecd7228a684ad1f08c913b31099"
+              }
+            }
+          ],
+          "upgradeStrategy": "in-place",
+          "metadata": {
+            "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "caatingaVersion": "3.14.2",
+            "network": "testnet",
+            "timestamp": "2026-12-12T19:36:13.400Z",
+            "checksum": "9f66977539ceb4af04701130800356d504c70e700d13378e520fe776e7ccaa4e"
+          }
+        },
+        "invoices": {
+          "contractId": "CBSXWO4TXHLENQYVKBT242ZKMPUEMCZYCCFWT4LCACC3XJHLQQJRAAR3",
+          "wasmHash": "8012ae84c00dde2d04ae68ebb4225fddc3782501acdaa5219dacf1e993ad22a7",
+          "deployedAt": "2026-12-12T22:26:59.544Z",
+          "sourcePath": "./contracts/invoices",
+          "wasmPath": "./contracts/invoices/target/wasm32v1-none/release/invoices.wasm",
+          "dependencies": [
+            "verifier"
+          ],
+          "resolvedDeployArgs": {
+            "admin": "GB5V2MMTBHYRZAIMGM5D5WYN3KRV67MY57L37MVIAYNHLE6ANKT5XTS5",
+            "verifier": "CDYIPQ6MLC4UGB4OISDHSI4RGYLZCEHNA4QVD54EBO7YOPUTA3SRGSWX",
+            "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          },
+          "history": [
+            {
+              "contractId": "CDHMVRRLQVF7ELRVZFZSQMZQ5ANQDSBG3TV2LYSDOQFIYG6DZRK2XJRE",
+              "wasmHash": "f25491286b5117deaf298061901338be16cb5cb3a9c95493048d820952d908c9",
+              "deployedAt": "2026-12-12T19:38:52.633Z",
+              "supersededAt": "2026-12-12T21:44:09.968Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-12T19:38:52.631Z",
+                "checksum": "f25491286b5117deaf298061901338be16cb5cb3a9c95493048d820952d908c9"
+              }
+            },
+            {
+              "contractId": "CAMF4PG7KHCGJITGFROAC5TZEL6JHXWUBYOA22CQ3XVHJ2XZXTZ53IEB",
+              "wasmHash": "8012ae84c00dde2d04ae68ebb4225fddc3782501acdaa5219dacf1e993ad22a7",
+              "deployedAt": "2026-12-12T21:44:09.968Z",
+              "supersededAt": "2026-12-12T21:59:49.369Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-12T21:44:09.965Z",
+                "checksum": "8012ae84c00dde2d04ae68ebb4225fddc3782501acdaa5219dacf1e993ad22a7"
+              }
+            },
+            {
+              "contractId": "CA6WDXDNZYUMUPTCZLGTFT5RCORBKYR66PVCCCFQYKBVYG2JLNWISOFG",
+              "wasmHash": "8012ae84c00dde2d04ae68ebb4225fddc3782501acdaa5219dacf1e993ad22a7",
+              "deployedAt": "2026-12-12T21:59:49.369Z",
+              "supersededAt": "2026-12-12T22:23:59.421Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-12T21:59:49.366Z",
+                "checksum": "8012ae84c00dde2d04ae68ebb4225fddc3782501acdaa5219dacf1e993ad22a7"
+              }
+            },
+            {
+              "contractId": "CC3YR7GYUMPEP5ZRP5LJKAVXHF4DH7ORIL6SWA5GIWJM4KFG3YIS7XVI",
+              "wasmHash": "8012ae84c00dde2d04ae68ebb4225fddc3782501acdaa5219dacf1e993ad22a7",
+              "deployedAt": "2026-12-12T22:23:59.421Z",
+              "supersededAt": "2026-12-12T22:26:59.544Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-12T22:23:59.417Z",
+                "checksum": "8012ae84c00dde2d04ae68ebb4225fddc3782501acdaa5219dacf1e993ad22a7"
+              }
+            }
+          ],
+          "upgradeStrategy": "redeploy",
+          "metadata": {
+            "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "caatingaVersion": "3.14.2",
+            "network": "testnet",
+            "timestamp": "2026-12-12T22:26:59.541Z",
+            "checksum": "8012ae84c00dde2d04ae68ebb4225fddc3782501acdaa5219dacf1e993ad22a7"
+          }
+        },
+        "covenant_verifier": {
+          "contractId": "CCI2WODKYCNXURI33JWGPATKL3IIKCONL2MGHOAJUD3N72UCKNU5DJJP",
+          "wasmHash": "3f843e38a78b0e9bbff0ff919be5ebed6c49e9051bca7e6beb293af79c1765d4",
+          "deployedAt": "2026-12-12T22:58:38.835Z",
+          "sourcePath": "./contracts/covenant_verifier",
+          "wasmPath": "./contracts/covenant_verifier/target/wasm32v1-none/release/covenant_verifier.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "admin": "GB5V2MMTBHYRZAIMGM5D5WYN3KRV67MY57L37MVIAYNHLE6ANKT5XTS5"
+          },
+          "metadata": {
+            "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "caatingaVersion": "3.14.2",
+            "network": "testnet",
+            "timestamp": "2026-12-12T22:58:38.832Z",
+            "checksum": "3f843e38a78b0e9bbff0ff919be5ebed6c49e9051bca7e6beb293af79c1765d4"
+          }
+        },
+        "credit": {
+          "contractId": "CC5TNQZDSMHEBRHTUSPCUFDXWFAGP3PYG2GVELGLYWECPMUE2G653IIC",
+          "wasmHash": "d68e74abaaf2bbd421c3707ab33e364346f78eade24addc4582650c8f9337186",
+          "deployedAt": "2026-12-12T23:02:33.431Z",
+          "sourcePath": "./contracts/credit",
+          "wasmPath": "./contracts/credit/target/wasm32v1-none/release/credit.wasm",
+          "dependencies": [
+            "invoices",
+            "covenant_verifier"
+          ],
+          "resolvedDeployArgs": {
+            "admin": "GB5V2MMTBHYRZAIMGM5D5WYN3KRV67MY57L37MVIAYNHLE6ANKT5XTS5",
+            "invoices": "CBSXWO4TXHLENQYVKBT242ZKMPUEMCZYCCFWT4LCACC3XJHLQQJRAAR3",
+            "covenant_verifier": "CCI2WODKYCNXURI33JWGPATKL3IIKCONL2MGHOAJUD3N72UCKNU5DJJP",
+            "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+          },
+          "metadata": {
+            "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "caatingaVersion": "3.14.2",
+            "network": "testnet",
+            "timestamp": "2026-12-12T23:02:33.429Z",
+            "checksum": "d68e74abaaf2bbd421c3707ab33e364346f78eade24addc4582650c8f9337186"
+          }
+        }
+      },
+      "dependencyGraph": {
+        "verifier": [],
+        "covenant_verifier": [],
+        "invoices": [
+          "verifier"
+        ],
+        "credit": [
+          "invoices",
+          "covenant_verifier"
+        ]
+      }
+    }
+  },
+  "version": 2
+}
