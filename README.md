@@ -18,6 +18,15 @@ Both are Groth16 over BLS12-381, built, proven, deployed and verified with
 [Caatinga](https://caatinga.xyz). Proofs are generated **in the browser**, so private data never
 leaves the user's machine.
 
+## Verify in two commands
+
+```bash
+npm ci && npm test   # 7 circuit cases + 42 contract tests, offline, from a fresh clone
+```
+
+Each contract crate also passes alone (`cargo test --manifest-path contracts/<crate>/Cargo.toml`).
+Requirements and the per-suite breakdown are in [AGENTS.md](AGENTS.md).
+
 ## How it fits together
 
 ```
@@ -113,7 +122,7 @@ PATH (on Apple Silicon: `cargo install --locked --git https://github.com/iden3/c
 npm install
 npx ctg doctor --network testnet
 
-# Tests (no network): circuit cases + contract tests with the committed proof
+# Tests (no network): 7 circuit cases + 42 contract tests with the committed proofs
 npm test
 
 # Circuits: compile, dev trusted setup, embed each verification key, prove
